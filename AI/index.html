@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aira</title>
+  <link rel="icon" type="image/x-icon" href="flower.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f0f0;
+      color: #333;
+      padding: 20px;
+    }
+
+    .body-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* NAVIGATION */
+    .nav-bar {
+      border: 2px solid #91a567;
+      border-radius: 20px;
+      background-color: white;
+      padding: 15px 25px;
+      position: relative;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lefty {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: bold;
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .righty {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contact-me {
+      border-radius: 10px;
+      border: 1px solid #3d3d3d;
+      background-color: #2b3346;
+      color: white;
+      padding: 8px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .contact-me:hover {
+      background-color: #3a3f50;
+    }
+
+    .whatsapp-logo,
+    .instagram-logo,
+    .tiktok-logo {
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      width: 25px;
+      height: 22px;
+      justify-content: center;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 3px;
+      background-color: #333;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 15px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      border: 2px solid #91a567;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px;
+      background-color: white;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .left {
+      border: 2px solid #91a567;
+      border-radius: 20px;
+      padding: 20px;
+      flex: 1 1 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background-color: #fdfdfd;
+    }
+
+    .left .brand-name {
+      font-size: 3rem;
+      text-decoration: underline;
+    }
+
+    .Hook {
+      font-size: 1.6rem;
+      color: #444;
+    }
+
+    .selector {
+      font-size: 1.4rem;
+      color: #666;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .human-hair,
+    .nail-care {
+      border-radius: 10px;
+      border: 1px solid #3d3d3d;
+      background-color: #2b3346;
+      color: white;
+      padding: 10px 20px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .human-hair:hover,
+    .nail-care:hover {
+      transform: translateY(-2px);
+      background-color: #3a3f50;
+    }
+
+    .right {
+      border: 2px solid #91a567;
+      border-radius: 20px;
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background-color: #fdfdfd;
+    }
+
+    .right img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* FADE ANIMATION */
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 768px) {
+      .righty {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero-section {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .left,
+      .right {
+        width: 100%;
+      }
+
+      .buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="body-container">
+
+    <!-- NAVIGATION -->
+    <div class="nav-bar">
+      <div class="nav-inner">
+        <div class="lefty">
+          <div class="logo">Logo</div>
+          <div class="brand-name">Aira</div>
+        </div>
+
+        <!-- Hamburger menu -->
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <!-- Desktop menu -->
+        <div class="righty">
+          <button class="contact-me">Contact</button>
+          <div class="whatsapp-logo">WhatsApp</div>
+          <div class="instagram-logo">Instagram</div>
+          <div class="tiktok-logo">TikTok</div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="mobile-menu" id="mobile-menu">
+        <button class="contact-me">Contact</button>
+        <div class="whatsapp-logo">WhatsApp</div>
+        <div class="instagram-logo">Instagram</div>
+        <div class="tiktok-logo">TikTok</div>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero-section">
+      <div class="left">
+        <div class="brand-name">Aira</div>
+        <div class="Hook">Your Go-To Spot for Beautiful Human Hair Extensions and Nail Care Services.</div>
+        <div class="selector">Select a button below for more information</div>
+        <div class="buttons">
+          <button class="human-hair">Human Hair</button>
+          <button class="nail-care">Nail Care</button>
+        </div>
+      </div>
+      <div class="right">
+        <div class="pic-butterfly">
+          <img src="fly.png" alt="picture of a butterfly" width="300" height="300"/>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
